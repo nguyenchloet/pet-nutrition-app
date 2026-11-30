@@ -1355,6 +1355,29 @@ function displayDryFoodCalculator() {
             const dryCalories = calculateDryFoodCalories(feedingData[pet.id]);
             const remainingCalories = Math.max(0, pet.dailyCalories - dryCalories);
 
+            /* Initialize the primary wet feeding if one does not exist */
+            if (wetFeedings[pet.id].length === 0) {
+                const selectedType = wetFoodOverrides[pet.id]?.type || wetFoodSelect.value;
+                const selectedFlavor = wetFoodOverrides[pet.id]?.flavor || proteinSelect.value;
+
+                const recommended = calculateWetFood(
+                    pet,
+                    remainingCalories,
+                    selectedType,
+                    selectedFlavor
+                );
+
+                if (recommended) {
+                    wetFeedings[pet.id].push(
+                        createWetFeeding(
+                            selectedType,
+                            selectedFlavor,
+                            recommended.grams,
+                            recommended.calories
+                        )
+                    );
+                }
+            }
             const firstWetFeeding = wetFeedings[pet.id]?.[0];
 
             if (firstWetFeeding && !firstWetFeeding.completed) {
