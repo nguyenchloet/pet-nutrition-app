@@ -1524,7 +1524,9 @@ function displayDryFoodCalculator() {
                     totalLabel.textContent = "Total meal weight";
 
                     const totalAmount = document.createElement("span");
-                    totalAmount.textContent = `${wetFood.grams.toFixed(1)} g`;
+                    totalAmount.textContent = wetFood.type === "canned"
+                        ? `${wetFood.grams.toFixed(1)} g (${wetFood.calories.toFixed(1)} kcal)`
+                        : `${wetFood.grams.toFixed(1)} g`;
 
                     dinnerResult.append(totalLabel, totalAmount);
                 } else {
