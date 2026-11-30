@@ -901,24 +901,33 @@ function displayFeedingDisclaimers() {
 }
 
 function calculateWetFood(pet, remainingCalories, type, flavor) {
+    if (type === "canned") {
+        const canned = cannedRecipes[flavor];
+
+        if (!canned) return null;
+
+        const recommendedCalories =
+            Number.isFinite(pet.dailyCalories) &&
+            pet.dailyCalories > 0 &&
+            Number.isFinite(remainingCalories)
+                ? Math.max(0, remainingCalories)
+                : 0;
+
+        return {
+            type,
+            flavor,
+            grams: recommendedCalories / canned.caloriesPerGram,
+            calories: recommendedCalories,
+            ingredients: []
+        };
+    }
+
     if (!Number.isFinite(pet.dailyCalories) || pet.dailyCalories <= 0) {
         return null;
     }
 
     if (!Number.isFinite(remainingCalories) || remainingCalories <= 0) {
         return null;
-    }
-    
-    if (type === "canned") {
-        const canned = cannedRecipes[flavor];
-
-        return {
-            type,
-            flavor,
-            grams: remainingCalories / canned.caloriesPerGram,
-            calories: remainingCalories,
-            ingredients: []
-        };
     }
 
     if (type === "homemade") {
