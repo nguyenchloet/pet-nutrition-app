@@ -1744,6 +1744,10 @@ function displayDryFoodCalculator() {
             gramsUnit.className = "wet-feeding-unit";
             gramsUnit.textContent = "(g)";
 
+            const caloriesLabel = document.createElement("span");
+            caloriesLabel.className = "wet-feeding-calories";
+            caloriesLabel.textContent = `${feeding.calories.toFixed(1)} kcal`;
+
             const timeInput = document.createElement("input");
             timeInput.type = "time";
             timeInput.value = feeding.time || "";
@@ -1795,6 +1799,8 @@ function displayDryFoodCalculator() {
                     grams
                 );
 
+                caloriesLabel.textContent = `${feeding.calories.toFixed(1)} kcal`;
+
                 calculate();
             });
 
@@ -1826,6 +1832,7 @@ function displayDryFoodCalculator() {
                 feedingLabel,
                 gramsInput,
                 gramsUnit,
+                caloriesLabel,
                 timeInput,
                 checkbox,
                 removeButton
