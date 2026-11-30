@@ -966,7 +966,8 @@ function createWetFeeding(type, flavor, grams, calories) {
         flavor,
         grams,
         calories,
-        completed: false
+        completed: false,
+        manualQuantity: false
     };
 }
 
@@ -1280,6 +1281,47 @@ function displayDryFoodCalculator() {
         const dinnerResult = document.createElement("p");
         const recipeIngredients = document.createElement("ul");
 
+        const cannedQuantityLabel = document.createElement("label");
+        cannedQuantityLabel.textContent = "Canned food quantity (g): ";
+        cannedQuantityLabel.hidden = true;
+
+        const cannedQuantityInput = document.createElement("input");
+        cannedQuantityInput.type = "number";
+        cannedQuantityInput.min = "0";
+        cannedQuantityInput.step = "0.1";
+        cannedQuantityInput.className = "wet-feeding-grams";
+
+        cannedQuantityLabel.appendChild(cannedQuantityInput);
+
+        cannedQuantityInput.addEventListener("change", () => {
+            const feeding = wetFeedings[pet.id]?.[0];
+
+            if (!feeding || feeding.type !== "canned") return;
+
+            const grams = Number(cannedQuantityInput.value);
+
+            if (
+                cannedQuantityInput.value.trim() === "" ||
+                !Number.isFinite(grams) ||
+                grams < 0
+            ) {
+                alert("Enter a valid canned food quantity.");
+                cannedQuantityInput.value = feeding.grams.toFixed(1);
+                return;
+            }
+
+            feeding.manualQuantity = true;
+            feeding.grams = grams;
+
+            feeding.calories = calculateWetServingCalories(
+                pet,
+                feeding.type,
+                feeding.flavor,
+                grams
+            );
+            calculate();
+        });
+
         dinnerResult.className = 'calculated-total';
 
         function calculate() {
@@ -1294,6 +1336,15 @@ function displayDryFoodCalculator() {
                 const override = wetFoodOverrides[pet.id];
                 const type = override?.type || wetFoodSelect.value;
                 const flavor = override?.flavor || proteinSelect.value;
+                
+                const selectionChanged = 
+                    firstWetFeeding.type !== type || 
+                    firstWetFeeding.flavor !== flavor;
+
+                if (selectionChanged) {
+                    firstWetFeeding.manualQuantity = false;
+                }
+                
                 const recommended = calculateWetFood(
                     pet,
                     remainingCalories,
@@ -1301,12 +1352,26 @@ function displayDryFoodCalculator() {
                     flavor
                 );
 
-                if (recommended) {
-                    firstWetFeeding.type = type;
-                    firstWetFeeding.flavor = flavor;
+                firstWetFeeding.type = type;
+                firstWetFeeding.flavor = flavor;
+
+                if (type === "canned" && firstWetFeeding.manualQuantity) {
+                    firstWetFeeding.calories = calculateWetServingCalories(
+                        pet,
+                        type,
+                        flavor,
+                        firstWetFeeding.grams
+                    );
+                } else if (recommended) {
                     firstWetFeeding.grams = recommended.grams;
                     firstWetFeeding.calories = recommended.calories;
                 }
+            }
+
+            cannedQuantityLabel.hidden = firstWetFeeding?.type !== "canned";
+
+            if (firstWetFeeding?.type === "canned") {
+                cannedQuantityInput.value = firstWetFeeding.grams.toFixed(1);
             }
 
             const consumedWetCalories = (wetFeedings[pet.id] || []).reduce(
@@ -1413,8 +1478,16 @@ function displayDryFoodCalculator() {
                 /* Preserve recorded meal in saved data even when eaten checkbox is unchecked */
                 const completedFirstFeeding = wetFeedings[pet.id]?.[0];
 
-                const wetFood = completedFirstFeeding?.completed 
-                    ? (
+                const wetFood = completedFirstFeeding?.type === "canned" 
+                    ? {
+                        type: completedFirstFeeding.type,
+                        flavor: completedFirstFeeding.flavor,
+                        grams: completedFirstFeeding.grams,
+                        calories: completedFirstFeeding.calories,
+                        ingredients: []
+                    }
+                    : completedFirstFeeding?.completed
+                       ? (
                         wetFoodRecordedMeal[pet.id] || 
                         calculateWetFood(
                             pet,
@@ -1767,7 +1840,7 @@ function displayDryFoodCalculator() {
         const recipeDisclaimer = document.createElement("p");
         recipeDisclaimer.className = "recipe-disclaimer";
 
-        recipeBox.append(recipeIngredients, dinnerResult);
+        recipeBox.append(recipeIngredients, cannedQuantityLabel, dinnerResult);
 
         const recipeRow = document.createElement("div");
         recipeRow.className = "recipe-row";
