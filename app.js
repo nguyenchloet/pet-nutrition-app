@@ -1293,6 +1293,23 @@ function displayDryFoodCalculator() {
 
         cannedQuantityLabel.appendChild(cannedQuantityInput);
 
+        const resetCannedQuantityButton = document.createElement("button");
+        resetCannedQuantityButton.type = "button";
+        resetCannedQuantityButton.textContent = "Reset to recommended";
+
+        resetCannedQuantityButton.addEventListener("click", () => {
+            const feeding = wetFeedings[pet.id]?.[0];
+
+            if (!feeding || feeding.type !== "canned" || feeding.completed) {
+                return;
+            }
+
+            feeding.manualQuantity = false;
+            calculate();
+        });
+
+        cannedQuantityLabel.appendChild(resetCannedQuantityButton);
+
         cannedQuantityInput.addEventListener("change", () => {
             const feeding = wetFeedings[pet.id]?.[0];
 
@@ -1373,6 +1390,11 @@ function displayDryFoodCalculator() {
             if (firstWetFeeding?.type === "canned") {
                 cannedQuantityInput.value = firstWetFeeding.grams.toFixed(1);
             }
+
+            resetCannedQuantityButton.hidden =
+                firstWetFeeding?.type !== "canned" ||
+                !firstWetFeeding.manualQuantity ||
+                firstWetFeeding.completed;
 
             const consumedWetCalories = (wetFeedings[pet.id] || []).reduce(
                  (total, feeding) => {
