@@ -1652,6 +1652,10 @@ function displayDryFoodCalculator() {
             firstFeeding.completed = wetFoodCheckbox.checked;
             wetFoodEaten[pet.id] = wetFoodCheckbox.checked;
 
+            if (firstFeeding.type === "canned" && firstFeeding.completed) {
+                firstFeeding.manualQuantity = true;
+            }
+            
             calculate();
         });
 
@@ -1928,7 +1932,8 @@ saveFeedingsButton.addEventListener("click", () => {
                 flavor: feeding.flavor,
                 grams: feeding.grams,
                 calories: feeding.calories,
-                completed: feeding.completed
+                completed: feeding.completed,
+                manualQuantity: feeding.manualQuantity ?? false
             }));
 
             const consumedWetCalories = savedWetFeedings.reduce(
@@ -1947,16 +1952,26 @@ saveFeedingsButton.addEventListener("click", () => {
                 pet.dailyCalories - dryCalories
             );
 
-            const wetFood = wetFoodEaten[pet.id] && wetFoodRecordedMeal[pet.id]
-                ? wetFoodRecordedMeal[pet.id]
-                : calculateWetFood(
-                    pet,
-                    remainingCalories,
-                    wetFoodType,
-                    wetFoodFlavor
-            );
+            const firstWetFeeding = savedWetFeedings[0];
 
-            const hasEatenWetFood = wetFoodEaten[pet.id] || false;
+            const wetFood = firstWetFeeding?.type === "canned"
+                ? {
+                    type: firstWetFeeding.type,
+                    flavor: firstWetFeeding.flavor,
+                    grams: firstWetFeeding.grams,
+                    calories: firstWetFeeding.calories,
+                    ingredients: []
+                }
+                : wetFoodEaten[pet.id] && wetFoodRecordedMeal[pet.id]
+                    ? wetFoodRecordedMeal[pet.id]
+                    : calculateWetFood(
+                        pet,
+                        remainingCalories,
+                        wetFoodType,
+                        wetFoodFlavor
+                    );
+
+            const hasEatenWetFood = firstWetFeeding?.completed ?? false;
 
             const totalCaloriesConsumed = dryCalories + consumedWetCalories;
 
@@ -2731,7 +2746,10 @@ function loadTodaysFeedings() {
             }
 
             if (Array.isArray(savedPet.wetFeedings) && savedPet.wetFeedings.length > 0) {
-                wetFeedings[savedPet.id] = savedPet.wetFeedings;
+                wetFeedings[savedPet.id] = savedPet.wetFeedings.map(feeding => ({
+                    ...feeding,
+                    manualQuantity: feeding.manualQuantity ?? false
+                }));
             } else if (savedPet.wetFood && wetFoodEaten[savedPet.id]) {
                 const meal = savedPet.wetFood;
 
