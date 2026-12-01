@@ -420,24 +420,47 @@ main {
 }
 
 #dinnerRecipes .wet-feeding-row {
-    display: grid;
-    grid-template-columns: minmax(72px, 1fr) 68px max-content minmax(90px, 1fr) 24px 30px;
+    display: flex;
+    flex-wrap: nowrap;
     align-items: center;
     gap: 6px;
-    margin-top: 8px;
+    margin-top: 12px;
+}
+
+#dinnerRecipes .wet-feeding-row .wet-feeding-time {
+    flex: 0 0 105px;
+    width: 105px;
+    min-width: 105px;
+    max-width: 105px;
+}
+
+#dinnerRecipes .wet-feeding-row .wet-feeding-grams {
+    flex: 0 0 64px;
+    width: 64px;
 }
 
 #dinnerRecipes .wet-feeding-heading-label {
+    flex: 1;
     min-width: 0;
     color: #505651;
     font-size: 14px;
     font-weight: 600;
+    overflow-wrap: normal;
+    white-space: normal;
 }
 
 #dinnerRecipes .wet-feeding-unit {
     color: #666b67;
     font-size: 12px;
     white-space: nowrap;
+}
+
+#dinnerRecipes .wet-feeding-calories {
+    color: #666b67;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
 }
 
 #dinnerRecipes .wet-feeding-grams,
@@ -729,6 +752,13 @@ main {
     font-weight: 550;
     letter-spacing: 0.02em;
     text-align: center;
+}
+
+#dinnerRecipes .wet-feeding-row input[type="checkbox"],
+#dinnerRecipes .wet-feeding-remove,
+#dinnerRecipes .wet-feeding-unit,
+#dinnerRecipes .wet-feeding-calories {
+    flex-shrink: 0;
 }
 
 [hidden] {
@@ -1408,13 +1438,7 @@ main {
 }
 
 /* Mobile layout */
-
 @media (max-width: 480px) {
-    #dinnerRecipes .wet-feeding-row {
-        grid-template-columns: minmax(0, 1fr) 56px max-content minmax(0, 1fr) 24px 30px;
-        gap: 4px;
-    }
-
     #dinnerRecipes .wet-feeding-grams,
     #dinnerRecipes .wet-feeding-time {
         padding-right: 4px;
