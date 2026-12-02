@@ -18,36 +18,33 @@
         </header>
 
         <main>
-
             <section id="tonight" class="page active">
                 <div class="card">
                     <h2>Today's Feedings</h2>                    
-                    <div id="dryFoodCalculator"></div>
-                </div>
-
-                <div class="card">  
-                    <h2>Wet Food Meal</h2>   
                     <div class="wet-food-controls">
                         <label for="wetFoodType">
-                            Wet food type
-                            <select id="wetFoodType">
-                                <option value="homemade">Homemade (Balance IT)</option>
-                                <option value="canned">Canned (Halo)</option>
-                            </select>
-                        </label>
-                        <label for="protein">
-                            Protein / flavor
-                            <select id="protein">
-                                <option value="chicken">Chicken</option>
-                                <option value="turkey">Turkey</option>
-                                <option value="salmon">Salmon</option>
-                            </select>
-                        </label>
-                    </div>
-                    
-                    <div id="dinnerRecipes"></div>
-                    <div id="feedingDisclaimers" class="feeding-disclaimers" aria-live="polite"></div>
-                    <button id="saveFeedings" type="button">Save Today's Feedings</button>            
+                                Shared wet food type
+                                <select id="wetFoodType">
+                                    <option value="homemade">Homemade (Balance IT)</option>
+                                    <option value="canned">Canned (Halo)</option>
+                                </select>
+                            </label>
+
+                            <label for="protein">
+                                Protein / flavor
+                                <select id="protein">
+                                    <option value="chicken">Chicken</option>
+                                    <option value="turkey">Turkey</option>
+                                    <option value="salmon">Salmon</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <div id="petFeedingCards"></div>
+
+                        <div id="feedingDisclaimers" class="feeding-disclaimers" aria-live="polite"></div>
+
+                        <button id="saveFeedings" type="button">Save Today's Feedings</button>
                 </div>
             </section>
 

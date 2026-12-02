@@ -209,7 +209,7 @@ main {
 }
 
 .feeding-row input[type="checkbox"],
-#dinnerRecipes .pet-feeding input[type="checkbox"] {
+.wet-feeding-section input[type="checkbox"] {
     appearance: none;
     display: grid;
     place-items: center;
@@ -225,14 +225,14 @@ main {
 }
 
 .feeding-row input[type="checkbox"]:checked,
-#dinnerRecipes .pet-feeding input[type="checkbox"]:checked {
+.wet-feeding-section input[type="checkbox"]:checked {
     background-color: #345c46;
     border-color: #345c46;
     box-shadow: 0 1px 3px rgba(52, 92, 70, 0.2);
 }
 
 .feeding-row input[type="checkbox"]:checked::after,
-#dinnerRecipes .pet-feeding input[type="checkbox"]:checked::after {
+.wet-feeding-section input[type="checkbox"]:checked::after {
     content: "✓";
     color: white;
     font-size: 17px;
@@ -263,21 +263,7 @@ main {
     background-color: #e4e6e3;
 }
 
-#dryFoodCalculator {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    gap: 16px;
-}
-
-#dryFoodCalculator .pet-feeding {
-    padding: 14px;
-    border: 1px solid #e7e7e5;
-    border-radius: 12px;
-    background: #fafaf9;
-}
-
-#dryFoodCalculator .feeding-row {
+.dry-feeding-section .feeding-row {
     display: grid;
     grid-template-columns:
         minmax(85px, 0.9fr) minmax(72px, 0.8fr) max-content
@@ -288,31 +274,31 @@ main {
     padding: 4px 5px;
 }
 
-#dryFoodCalculator .feeding-row:hover {
+.dry-feeding-section .feeding-row:hover {
     background-color: #f1f2f0;
 }
 
-#dryFoodCalculator .feeding-name {
+.dry-feeding-section .feeding-name {
     min-width: 0;
     color: #505651;
     font-size: 13px;
     font-weight: 600;
 }
 
-#dryFoodCalculator .feeding-grams {
+.dry-feeding-section .feeding-grams {
     width: 100%;
     min-width: 0;
     min-height: 38px;
     padding: 5px 8px;
 }
 
-#dryFoodCalculator .feeding-unit {
+.dry-feeding-section .feeding-unit {
     color: #666b67;
     font-size: 14px;
 }
 
-#dryFoodCalculator .feeding-method,
-#dryFoodCalculator .feeding-time {
+.dry-feeding-section .feeding-method,
+.dry-feeding-section .feeding-time {
     width: 100%;
     min-width: 0;
     min-height: 38px;
@@ -320,13 +306,13 @@ main {
     font-size: 13px;
 }
 
-#dryFoodCalculator .feeding-time {
+.dry-feeding-section .feeding-time {
     background: #fff;
     font-family: inherit;
     font-size: 13px;
 }
 
-#dryFoodCalculator .remove-feeding {
+.dry-feeding-section .remove-feeding {
     width: 40px;
     min-width: 40px;
     min-height: 40px;
@@ -337,66 +323,49 @@ main {
     font-weight: bold;
 }
 
-#dryFoodCalculator .feeding-complete {
+.dry-feeding-section .feeding-complete {
     grid-area: done;
 }
 
-#dryFoodCalculator .feeding-row:has(.feeding-complete input:checked) {
+.dry-feeding-section .feeding-row:has(.feeding-complete input:checked) {
     background-color: #eef1ed;
 }
 
-#dryFoodCalculator .feeding-row:has(.feeding-complete input:checked) .feeding-name {
+.dry-feeding-section .feeding-row:has(.feeding-complete input:checked) .feeding-name {
     color: #46534a;
 }
 
-#dryFoodCalculator .feeding-row .feeding-name {
+.dry-feeding-section .feeding-row .feeding-name {
     grid-area: name;
 }
 
-#dryFoodCalculator .feeding-row .feeding-grams {
+.dry-feeding-section .feeding-row .feeding-grams {
     grid-area: grams;
 }
 
-#dryFoodCalculator .feeding-row .feeding-unit {
+.dry-feeding-section .feeding-row .feeding-unit {
     grid-area: unit;
 }
 
-#dryFoodCalculator .feeding-row .feeding-method {
+.dry-feeding-section .feeding-row .feeding-method {
     grid-area: method;
 }
 
-#dryFoodCalculator .feeding-row .feeding-time {
+.dry-feeding-section .feeding-row .feeding-time {
     grid-area: time;
 }
 
-#dryFoodCalculator .feeding-row .remove-feeding {
+.dry-feeding-section .feeding-row .remove-feeding {
     grid-area: remove;
     margin: 0;
 }
 
-#dinnerRecipes {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    gap: 16px;
-}
-
-#dinnerRecipes .pet-feeding {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px 12px;
-    padding: 14px;
-    border: 1px solid #e7e7e5;
-    border-radius: 12px;
-    background: #fafaf9;
-}
-
-#dinnerRecipes .pet-feeding > h3,
-#dinnerRecipes .pet-feeding > .recipe-row {
+.wet-feeding-section .pet-feeding > h3,
+.wet-feeding-section .pet-feeding > .recipe-row {
     grid-column: 1 / -1;
 }
 
-#dinnerRecipes .pet-feeding > label:has(select) {
+.wet-feeding-section .pet-feeding > label:has(select) {
     display: grid;
     align-content: start;
     gap: 4px;
@@ -407,19 +376,19 @@ main {
     font-weight: 550;
 }
 
-#dinnerRecipes .pet-feeding > label select {
+.wet-feeding-section .pet-feeding > label select {
     width: 100%;
     min-width: 0;
     padding: 6px 7px;
     font-size: 13px;
 }
 
-#dinnerRecipes .wet-feeding-list,
-#dinnerRecipes .add-wet-feeding {
+.wet-feeding-section .wet-feeding-list,
+.wet-feeding-section .add-wet-feeding {
     grid-column: 1 / -1;
 }
 
-#dinnerRecipes .wet-feeding-row {
+.wet-feeding-section .wet-feeding-row {
     display: flex;
     flex-wrap: nowrap;
     align-items: center;
@@ -427,19 +396,19 @@ main {
     margin-top: 12px;
 }
 
-#dinnerRecipes .wet-feeding-row .wet-feeding-time {
+.wet-feeding-section .wet-feeding-row .wet-feeding-time {
     flex: 0 0 105px;
     width: 105px;
     min-width: 105px;
     max-width: 105px;
 }
 
-#dinnerRecipes .wet-feeding-row .wet-feeding-grams {
+.wet-feeding-section .wet-feeding-row .wet-feeding-grams {
     flex: 0 0 64px;
     width: 64px;
 }
 
-#dinnerRecipes .wet-feeding-heading-label {
+.wet-feeding-section .wet-feeding-heading-label {
     flex: 1;
     min-width: 0;
     color: #505651;
@@ -449,13 +418,13 @@ main {
     white-space: normal;
 }
 
-#dinnerRecipes .wet-feeding-unit {
+.wet-feeding-section .wet-feeding-unit {
     color: #666b67;
     font-size: 12px;
     white-space: nowrap;
 }
 
-#dinnerRecipes .wet-feeding-calories {
+.wet-feeding-section .wet-feeding-calories {
     color: #666b67;
     font-size: 12px;
     font-weight: 500;
@@ -463,8 +432,8 @@ main {
     font-variant-numeric: tabular-nums;
 }
 
-#dinnerRecipes .wet-feeding-grams,
-#dinnerRecipes .wet-feeding-time {
+.wet-feeding-section .wet-feeding-grams,
+.wet-feeding-section .wet-feeding-time {
     width: 100%;
     min-width: 0;
     min-height: 36px;
@@ -477,11 +446,11 @@ main {
     font-size: 13px;
 }
 
-#dinnerRecipes .wet-feeding-row input[type="checkbox"] {
+.wet-feeding-section .wet-feeding-row input[type="checkbox"] {
     justify-self: center;
 }
 
-#dinnerRecipes .wet-feeding-remove {
+.wet-feeding-section .wet-feeding-remove {
     width: 30px;
     min-width: 30px;
     min-height: 30px;
@@ -493,11 +462,11 @@ main {
     line-height: 1;
 }
 
-#dinnerRecipes .wet-feeding-remove:hover {
+.wet-feeding-section .wet-feeding-remove:hover {
     background: #f1dddd;
 }
 
-#dinnerRecipes .add-wet-feeding {
+.wet-feeding-section .add-wet-feeding {
     justify-self: start;
     min-height: 32px;
     margin: 4px 0 0;
@@ -508,7 +477,7 @@ main {
     font-weight: 500;
 }
 
-#dinnerRecipes .add-wet-feeding:hover {
+.wet-feeding-section .add-wet-feeding:hover {
     background: #f1f2f0;
 }
 
@@ -533,14 +502,14 @@ main {
     border-radius: 12px;
 }
 
-#dinnerRecipes .recipe-box > ul {
+.wet-feeding-section .recipe-box > ul {
     margin: 0;
     padding: 0;
     background: transparent;
     list-style: none;
 }
 
-#dinnerRecipes .recipe-row {
+.wet-feeding-section .recipe-row {
     display: flex;
     align-items: stretch;
     gap: 8px;
@@ -548,12 +517,12 @@ main {
     margin: 4px 0 0;
 }
 
-#dinnerRecipes .recipe-row .recipe-box {
+.wet-feeding-section .recipe-row .recipe-box {
     flex: 1 1 auto;
     min-width: 0;
 }
 
-#dinnerRecipes .recipe-row > label {
+.wet-feeding-section .recipe-row > label {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -569,19 +538,19 @@ main {
     cursor: pointer;
 }
 
-#dinnerRecipes .recipe-row > label:has(input:checked) {
+.wet-feeding-section .recipe-row > label:has(input:checked) {
     background-color: #edf4ed;
     border-color: #345c46;
 }
 
-#dinnerRecipes .recipe-box > ul {
+.wet-feeding-section .recipe-box > ul {
     margin: 0;
     padding: 0;
     background: transparent;
     list-style: none;
 }
 
-#dinnerRecipes .recipe-box > ul li {
+.wet-feeding-section .recipe-box > ul li {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
@@ -590,11 +559,11 @@ main {
     font-size: 14px;
 }
 
-#dinnerRecipes .recipe-box > ul li + li {
+.wet-feeding-section .recipe-box > ul li + li {
     margin-top: 5px;
 }
 
-#dinnerRecipes .recipe-box > ul li span:last-child {
+.wet-feeding-section .recipe-box > ul li span:last-child {
     flex-shrink: 0;
     color: #46534a;
     font-weight: 550;
@@ -602,7 +571,7 @@ main {
     white-space: nowrap;
 }
 
-.recipe-box .calculated-total {
+.wet-feeding-section .recipe-box .calculated-total {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
@@ -615,7 +584,7 @@ main {
     font-weight: 600;
 }
 
-.recipe-box .calculated-total span:last-child {
+.wet-feeding-section .recipe-box .calculated-total span:last-child {
     flex-shrink: 0;
     white-space: nowrap;
     text-align: right;
@@ -754,10 +723,10 @@ main {
     text-align: center;
 }
 
-#dinnerRecipes .wet-feeding-row input[type="checkbox"],
-#dinnerRecipes .wet-feeding-remove,
-#dinnerRecipes .wet-feeding-unit,
-#dinnerRecipes .wet-feeding-calories {
+.wet-feeding-section .wet-feeding-row input[type="checkbox"],
+.wet-feeding-section .wet-feeding-remove,
+.wet-feeding-section .wet-feeding-unit,
+.wet-feeding-section .wet-feeding-calories {
     flex-shrink: 0;
 }
 
@@ -1425,6 +1394,53 @@ main {
     margin-top: 1rem;
 }
 
+/* Individual pet feeding cards */
+
+#petFeedingCards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 20px;
+    margin: 24px 0;
+}
+
+.pet-feeding-card {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #dce2dc;
+    border-radius: 14px;
+    background: #ffffff;
+}
+
+.pet-card-heading {
+    margin: 0 0 16px;
+    font-size: 20px;
+}
+
+.dry-feeding-section,
+.wet-feeding-section {
+    display: block;
+    min-width: 0;
+    margin-top: 20px;
+}
+
+.pet-feeding-card h4 {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+
+.wet-feeding-section {
+    padding-top: 16px;
+    border-top: 1px solid #dce2dc;
+}
+
+@media (max-width: 1000px) {
+    #petFeedingCards {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+}
+
 /* Mobile */
 
 @media (max-width: 600px) {
@@ -1439,8 +1455,8 @@ main {
 
 /* Mobile layout */
 @media (max-width: 480px) {
-    #dinnerRecipes .wet-feeding-grams,
-    #dinnerRecipes .wet-feeding-time {
+    .wet-feeding-section .wet-feeding-grams,
+    .wet-feeding-section .wet-feeding-time {
         padding-right: 4px;
         padding-left: 4px;
     }
@@ -1504,7 +1520,7 @@ main {
 }
 
 @media (max-width: 1100px) {
-    #dryFoodCalculator .feeding-row {
+    .dry-feeding-section .feeding-row {
         grid-template-columns: minmax(0, 1fr) minmax(68px, 80px) max-content 40px 44px;
         grid-template-areas:
             "name grams unit remove done"
@@ -1513,37 +1529,27 @@ main {
         row-gap: 2px;
     }
 
-    #dryFoodCalculator .feeding-method,
-    #dryFoodCalculator .feeding-time {
+    .dry-feeding-section .feeding-method,
+    .dry-feeding-section .feeding-time {
         min-width: 0;
     }
 }
 
-@media (max-width: 760px) {
-    #dryFoodCalculator {
-        grid-template-columns: 1fr;
-    }
-
-    #dinnerRecipes {
-        grid-template-columns: 1fr;
-    }
-}
-
 @media (max-width: 480px) {
-    #dryFoodCalculator .feeding-row {
+    .dry-feeding-section .feeding-row {
         grid-template-columns: minmax(0, 1fr) 64px max-content 36px 40px;
         column-gap: 4px;
         padding-right: 4px;
         padding-left: 4px;
     }
 
-    #dryFoodCalculator .remove-feeding {
+    .dry-feeding-section .remove-feeding {
         width: 36px;
         min-width: 36px;
         min-height: 36px;
     }
 
-    #dryFoodCalculator .feeding-complete {
+    .dry-feeding-section .feeding-complete {
         width: 40px;
     }
 
