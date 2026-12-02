@@ -957,8 +957,7 @@ function calculateWetFood(pet, remainingCalories, type, flavor) {
     return null;
 }
 
-const dryFoodContainer = document.getElementById("dryFoodCalculator");
-const dinnerContainer = document.getElementById("dinnerRecipes");
+const petFeedingContainer = document.getElementById("petFeedingCards");
 
 const feedingData = {};
 const wetFoodOverrides = {};
@@ -1065,8 +1064,7 @@ function updateAutomaticFeedings() {
 
 /* Display the dry food calculator for each pet */
 function displayDryFoodCalculator() {
-    dryFoodContainer.replaceChildren();
-    dinnerContainer.replaceChildren();
+    petFeedingContainer.replaceChildren();
 
     pets.filter(isActivePet).forEach(pet => {
        if (!feedingData[pet.id]) {
@@ -1106,12 +1104,20 @@ function displayDryFoodCalculator() {
                 );
             }
         }
+
+        const petCard = document.createElement("article");
+        petCard.className = "pet-feeding-card";
+        petCard.dataset.petId = pet.id;
+
+        const petHeading = document.createElement("h3");
+        petHeading.className = "pet-card-heading";
+        petHeading.textContent = getPetDisplayName(pet);
         
         const section = document.createElement("div");
-        section.className = "pet-feeding";
+        section.className = "pet-feeding dry-feeding-section";
 
-        const heading = document.createElement("h3");
-        heading.textContent = getPetDisplayName(pet);
+        const heading = document.createElement("h4");
+        heading.textContent = "Dry Food";
 
         feedingData[pet.id].forEach(feeding => {
           const row = document.createElement("div");
@@ -1603,11 +1609,9 @@ function displayDryFoodCalculator() {
         }
 
         section.prepend(heading);
-        heading.after(result);
-        dryFoodContainer.appendChild(section);
 
         const wetFoodSection = document.createElement("div");
-        wetFoodSection.className = "pet-feeding";
+        wetFoodSection.className = "pet-feeding wet-feeding-section";
 
         const overrideLabel = document.createElement("label");
         overrideLabel.textContent = "Wet food selection";
@@ -1681,9 +1685,9 @@ function displayDryFoodCalculator() {
 
       updateOverrideFlavors();
 
-        const wetFoodHeading = document.createElement("h3");
+        const wetFoodHeading = document.createElement("h4");
+        wetFoodHeading.textContent = "Wet Food";
 
-        wetFoodHeading.textContent = getPetDisplayName(pet);
         overrideLabel.appendChild(overrideSelect);
         flavorLabel.appendChild(flavorSelect);
 
@@ -1928,7 +1932,10 @@ function displayDryFoodCalculator() {
             wetFeedingList,
             addWetFeedingButton
         );
-        dinnerContainer.appendChild(wetFoodSection);
+
+        petCard.append(petHeading, result, section, wetFoodSection);
+
+        petFeedingContainer.appendChild(petCard);
         
         calculate();
     });
